@@ -1,4 +1,4 @@
-# BTC Ledger Bot — Dip-Bounce Two-Leg
+# BTC Ledger Bot — Dip-Bounce v2
 
 [![make.fun](https://make.fun/badge/u-elha-btc-ledger-trade-14-assets-keep-the-most-2f05f6c4.svg)](https://make.fun/c/u-elha-btc-ledger-trade-14-assets-keep-the-most-2f05f6c4)
 [![rank](https://make.fun/badge/u-elha-btc-ledger-trade-14-assets-keep-the-most-2f05f6c4/L200150013/u-elha-btc-ledger-trade-14-assets-keep-the-most-2f05f6c4/rank.svg)](https://make.fun/c/u-elha-btc-ledger-trade-14-assets-keep-the-most-2f05f6c4)
@@ -13,20 +13,19 @@ worst drawdown.
 ## How it decides
 
 The bot holds at most one asset at a time, always with 100% of
-holdings, and trades at most twice in the whole window:
+holdings:
 
-1. **Leg 1:** buy when an asset's close is at least 3.0% below its
-   highest close of the previous 96 candles and at least 1.0%
+1. **Entry:** buy when an asset's close is at least 3.0% below its
+   highest close of the previous 72 candles and at least 1.0%
    above its lowest close of the previous 16 candles (dip plus
-   bounce). First qualifying asset in line order (ETH, SOL, RAY)
-   wins.
-2. **Exit leg 1:** once the close has gained 5% from entry, sell
-   when it slips to 98.5% of the best close since entry.
-3. **Hard stop:** a close 2.0% below entry sells immediately and
-   ends all trading.
-4. **Leg 2:** only after a trailing-stop exit, one more entry on a
-   shallower dip (1.5%) with the same bounce test, held to the end
-   with the hard stop still active.
+   bounce). Later legs use a shallower dip (1.5%). When several
+   assets qualify on the same step, the deepest dip wins.
+2. **Exit:** once the close has gained 5% from entry, sell when it
+   slips 1.5% below the best close since entry (3.0% on later
+   legs).
+3. **Hard stop:** a close 2.0% below entry sells immediately, then
+   a 48-step cooldown before any new entry. There is no cap on
+   the number of legs.
 
 See `STRATEGY.md` for the full description.
 
